@@ -12,6 +12,6 @@ Migrations also have a unique ID, which roamer uses to keep track of them. By de
 
 They also have a short description, which describes the change being made. Write your description like you would a commit message: succinct and useful.
 
-Migrations will be created in specific directory (normally `migrations/`, though you can change this if you want), and each migration will have two different files, in the form: `ID_description_without_spaces_down.sql` and `ID_description_without_spaces_up.sql`. These are the down and up parts mentioned before.
+Migrations will be created in a specific directory (normally `migrations/`, though you can change this if you want), and each migration will have two different files, in the form: `ID_description_without_spaces_down.sql` and `ID_description_without_spaces_up.sql`. These are the down and up parts mentioned before.
 
 You can create a new migration by doing `roamer create "<description goes here>"`, which will create the two files mentioned before.
