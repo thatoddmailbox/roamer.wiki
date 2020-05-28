@@ -109,5 +109,66 @@ Notice that roamer warns you before running the down migration, since you might 
 
 Once you're ready to apply the migration again, you can run the upgrade command again.
 
+# Recovering from an error
+Let's say you want to now add a first and last name column to the users table. Like the earlier examples, you run `roamer create "Add first and last names to users"` and fill in the new SQL files:
+```sql
+-- Description: Add first and last names to users
+-- Up migration
+
+ALTER TABLE users ADD COLUMN first_name text AFTER id;
+ALTER TABLE users ADD COLUMN last_name twxt AFTER first_name;
+```
+```
+-- Description: Add first and last names to users
+-- Down migration
+
+ALTER TABLE users DROP COLUMN first_name;
+ALTER TABLE users DROP COLUMN last_name;
+```
+
+Whoops! Looks like there's a typo in the up migration. Unfortunately, you don't notice this, and try to upgrade anyways:
+
+```
+you@computer:~/cool-project$ roamer upgrade
+Going 1590366560 -> 1590376271 (1 up migration)
+
+Applying up migration 1590376271 - Add first and last names to users
+There was an error applying migration 1590376271!
+
+Error 1064: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'twxt AFTER first_name' at line 1
+
+The database may now be in an inconsistent state. The migration has been marked as dirty.
+You must connect to the database and manually resolve the issue.
+Then, update the roamer_history table and, depending on how you resolved the issue, either delete the migration or set the dirty flag to 0.
+```
+
+Oh no, it crashed! That's OK, we can just revert the migration...right?
+
+```
+you@computer:~/cool-project$ roamer go 1590366560
+One or more migrations are marked as dirty.
+It is not safe to apply additional migrations at this time.
+For more information, and help resolving the issue, do `roamer status`.
+```
+
+_Uh oh._
+
+What happened here is that roamer noticed the error and stopped the migration. Unfortunately, at this point, since it was stopped halfway through, roamer has no way of knowing what state the database is in, and so can't really apply any migrations, up or down. The crashing migration is marked as _dirty_, and, for the safety of your data, roamer will refuse to do anything until you fix the problem by hand.
+
+First, let's fix the error in the up migration, and replace `twxt` with `text`. That still doesn't solve the problem with our database though!
+
+If you connect to the database manually, you can see that the `first_name` column was created, but the migration stopped before the `last_name` column was created. To fix this, we can just remove the `first_name` column, which brings things back to how they were before the migration started.
+
+However, we still have to tell roamer that we fixed the problem. If you look at your database, you should notice there's actually a second table: `roamer_history`. This table is what roamer uses to keep track of what migrations have been applied. If you open that, you can see all three migrations:
+
+![The roamer_history table](./dirty_migration.png)
+
+In this case, since we effectively "undid" the changes of the migration, you'll want to delete that last row (with `dirty` set to 1). Then, you can rerun `roamer upgrade`, and all will be well.
+
+> **Sidenote: What about the other direction?**
+>
+> If we had gone the other way, adding the `last_name` column to complete the migration by hand, you would instead want to change the dirty value of that row from `1` to `0`.
+>
+> However, most of the time, it's safer to revert the migration and reapply it. It also makes sure that you actually fix the migration!
 
 _work in progress_
