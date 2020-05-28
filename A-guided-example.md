@@ -118,7 +118,7 @@ Let's say you want to now add a first and last name column to the users table. L
 ALTER TABLE users ADD COLUMN first_name text AFTER id;
 ALTER TABLE users ADD COLUMN last_name twxt AFTER first_name;
 ```
-```
+```sql
 -- Description: Add first and last names to users
 -- Down migration
 
