@@ -22,7 +22,7 @@ Now, let's create the `users` table. Instead of doing this by hand, we'll create
 
 Now we have to tell roamer what we're actually doing in the migration. You can change your `_up.sql` file to look like the following:
 ```sql
--- Description: First stuff
+-- Description: Create users table
 -- Up migration
 
 CREATE TABLE users(
@@ -35,7 +35,7 @@ CREATE TABLE users(
 This tells roamer what to do when the migration is applied. You also need to tell roamer how to undo the change you made, and this happens in the `_down.sql` file:
 
 ```sql
--- Description: First stuff
+-- Description: Create users table
 -- Down migration
 
 DROP TABLE users;
