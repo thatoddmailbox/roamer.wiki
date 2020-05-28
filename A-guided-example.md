@@ -51,10 +51,10 @@ Applying up migration 1590355785 - Create users table
 The database is now at migration 1590355785.
 ```
 
-And, if you connect to your database using a MySQL client, you should see your new users table! You can add some rows to this table to test it out.
+And, if you connect to your database using a MySQL client, you should see your new `users` table! You can add some rows to this table to test it out.
 
 # Adding a column
-Now, let's say you want to add profile pictures to each user, so you need to add a column to the users table. This will require a new migration, so let's do `roamer create "Add profile pictures for users"`. You'll see that, again, there are two new files, `1590366560_add_profile_picture_for_users_up.sql` and `1590366560_add_profile_picture_for_users_down.sql`. You can fill them in with the SQL to add and remove the column:
+Now, let's say you want to add profile pictures to each user, so you need to add a column to the `users` table. This will require a new migration, so let's do `roamer create "Add profile pictures for users"`. You'll see that, again, there are two new files, `1590366560_add_profile_picture_for_users_up.sql` and `1590366560_add_profile_picture_for_users_down.sql`. You can fill them in with the SQL to add and remove the column:
 ```sql
 -- Description: Add profile picture for users
 -- Up migration
@@ -107,10 +107,10 @@ The database is now at migration 1590355785.
 
 Notice that roamer warns you before running the down migration, since you might have important data in the `profile_url` column that could get lost after the migration.
 
-Once you're ready to apply the migration again, you can run the upgrade command again.
+Once you're ready to apply the migration, you can run the upgrade command again.
 
 # Recovering from an error
-Let's say you want to now add a first and last name column to the users table. Like the earlier examples, you run `roamer create "Add first and last names to users"` and fill in the new SQL files:
+Let's say you now want to add first and last name columns to the `users` table. Like the earlier examples, you run `roamer create "Add first and last names to users"` and fill in the new SQL files:
 ```sql
 -- Description: Add first and last names to users
 -- Up migration
