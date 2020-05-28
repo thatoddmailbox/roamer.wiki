@@ -59,12 +59,14 @@ Now, let's say you want to add profile pictures to each user, so you need to add
 -- Description: Add profile picture for users
 -- Up migration
 
-ALTER TABLE users ADD COLUMN profile_url text AFTER username;```
+ALTER TABLE users ADD COLUMN profile_url text AFTER username;
+```
 ```sql
 -- Description: Add profile picture for users
 -- Down migration
 
-ALTER TABLE users DROP COLUMN profile_url;```
+ALTER TABLE users DROP COLUMN profile_url;
+```
 
 In your terminal, you can run `roamer status` to see what's the current state of your database.
 ```
@@ -77,6 +79,7 @@ you@computer:~/cool-project$ roamer status
 ```
 
 You can see the migration from before (which has been applied) and the new migration. Let's apply our new migration with `roamer upgrade`:
+
 ```
 you@computer:~/cool-project$ roamer upgrade
 Going 1590355785 -> 1590366560 (1 up migration)
@@ -88,8 +91,8 @@ The database is now at migration 1590366560.
 
 And you should see your new column in the `users` table!
 
-## Reverting a migration
-Oh no! You suddenly realized that you've applied this migration too soon, and you never updated your app to account for the new column, and it's giving you all sorts of errors!
+# Reverting a migration
+Oh no! You suddenly realized that you've applied this migration too soon, you never updated your app to account for the new column, and it's giving you all sorts of errors!
 
 Don't worry, this is where the down migrations we wrote are helpful. You can run the command `roamer go 1590355785` (make sure to replace this with your ID!) to tell roamer that you want to go back to how things were after the first migration had been applied.
 ```
