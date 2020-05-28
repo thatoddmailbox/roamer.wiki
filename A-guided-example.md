@@ -171,4 +171,32 @@ In this case, since we effectively "undid" the changes of the migration, you'll 
 >
 > However, most of the time, it's safer to revert the migration and reapply it. It also makes sure that you actually fix the migration!
 
-_work in progress_
+# Offsets
+There's one last thing that's useful to know. In the previous examples, when we wanted to tell roamer to go to a migration, we used its ID. While this does work, it can be somewhat annoying to keep track of these long IDs, and it's easy to mix them up. That's why roamer also supports a different way of referring to a migration: by its _offset_.
+
+```
+you@computer:~/cool-project$ roamer status
+    ID             Description
+@1  1590355785     First stuff
+@2  1590366560     Add profile picture for users
+@3  1590376271     Add first and last names to users
+```
+
+These offsets start with a `@`, and are shown on the left-hand column. They're sequential and pretty easy to keep track of, and they work wherever an ID is accepted. For example, if we want to revert our most recent migration (and therefore go back to the second one), we could do `roamer go @2`. This is the exact same thing as `roamer go 1590366560`, it's just an easier way of doing it!
+
+`@0` is also a valid offset, and it means "no migrations at all". For example:
+```
+you@computer:~/cool-project$ roamer go @0
+Going 1590376271 -> [nothing] (3 down migrations)
+
+? You're about to run one or more down migrations, which can result in data loss. Continue? (y/N) y
+Applying down migration 1590376271 - Add first and last names to users
+Applying down migration 1590366560 - Add profile picture for users
+Applying down migration 1590355785 - First stuff
+
+The database is now at migration [nothing].
+```
+
+And if you check the database now, you'll see that the `users` table is gone.
+
+To learn more about offsets, you can refer to [the Offsets page of this wiki](./offsets).
