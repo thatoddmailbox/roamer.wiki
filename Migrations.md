@@ -4,7 +4,9 @@ Migrations actually have two parts: the _up migration_ and the _down migration_.
 
 > **Sidenote: Why have down migrations?**
 >
-> It might seem weird at first to require creating a down migration for everything. Won't running down migrations result in data loss? While this certainly is true, they can be an incredibly useful tool when it comes to quickly reverting a change you've made. If you accidentally apply an up migration at the wrong time or the wrong place, it's much less stressful to have an undo button just a command away, instead of having to frantically log into the database and make manual changes. Your future self will thank you!
+> It might seem weird at first to require creating a down migration for everything. Won't running down migrations result in data loss? While this certainly is true, they can be an incredibly useful tool when it comes to quickly reverting a change you've made.
+>
+> If you accidentally apply an up migration at the wrong time or the wrong place, it's much less stressful to have an undo button just a command away, instead of having to frantically log into the database and make manual changes. Your future self will thank you!
 >
 > You also don't have to worry about accidental down migrations: roamer will _always_ prompt you before running a down migration, unless you use the `-force` flag.
 
