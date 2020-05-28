@@ -2,7 +2,7 @@ Referring to a migration by its full ID can be quite cumbersome, especially if y
 
 A migration's offset is determined by its order in the list of migrations. You can view this list by doing `roamer status`. For example:
 ```
-you@computer:~/cool_project$ roamer status
+you@computer:~/cool-project$ roamer status
     ID             Description
 @1  1590355785     Create users table
 @2  1590366560     Add profile picture for users
