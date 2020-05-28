@@ -199,4 +199,4 @@ The database is now at migration [nothing].
 
 And if you check the database now, you'll see that the `users` table is gone.
 
-To learn more about offsets, you can refer to [the Offsets page of this wiki](./offsets).
+To learn more about offsets, you can refer to [the Offsets page of this wiki](./Offsets).
