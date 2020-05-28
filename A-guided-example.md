@@ -53,4 +53,58 @@ The database is now at migration 1590355785.
 
 And, if you connect to your database using a MySQL client, you should see your new users table! You can add some rows to this table to test it out.
 
+# Adding a column
+Now, let's say you want to add profile pictures to each user, so you need to add a column to the users table. This will require a new migration, so let's do `roamer create "Add profile pictures for users"`. You'll see that, again, there are two new files, `1590366560_add_profile_picture_for_users_up.sql` and `1590366560_add_profile_picture_for_users_down.sql`. You can fill them in with the SQL to add and remove the column:
+```sql
+-- Description: Add profile picture for users
+-- Up migration
+
+ALTER TABLE users ADD COLUMN profile_url text AFTER username;```
+```sql
+-- Description: Add profile picture for users
+-- Down migration
+
+ALTER TABLE users DROP COLUMN profile_url;```
+
+In your terminal, you can run `roamer status` to see what's the current state of your database.
+```
+you@computer:~/cool-project$ roamer status
+    ID             Description
+@1  1590355785     First stuff
+@2  *1590366560    Add profile picture for users
+
+(* = migration has not been applied)
+```
+
+You can see the migration from before (which has been applied) and the new migration. Let's apply our new migration with `roamer upgrade`:
+```
+you@computer:~/cool-project$ roamer upgrade
+Going 1590355785 -> 1590366560 (1 up migration)
+
+Applying up migration 1590366560 - Add profile picture for users
+
+The database is now at migration 1590366560.
+```
+
+And you should see your new column in the `users` table!
+
+## Reverting a migration
+Oh no! You suddenly realized that you've applied this migration too soon, and you never updated your app to account for the new column, and it's giving you all sorts of errors!
+
+Don't worry, this is where the down migrations we wrote are helpful. You can run the command `roamer go 1590355785` (make sure to replace this with your ID!) to tell roamer that you want to go back to how things were after the first migration had been applied.
+```
+you@computer:~/cool-project$ roamer go 1590355785
+Going 1590366560 -> 1590355785 (1 down migration)
+
+? You're about to run one or more down migrations, which can result in data loss. Continue? (y/N) y
+Applying down migration 1590366560 - Add profile picture for users
+
+The database is now at migration 1590355785.
+```
+
+Notice that roamer warns you before running the down migration, since you might have important data in the `profile_url` column that could get lost after the migration.
+
+Once you're ready to apply the migration again, you can run the upgrade command again.
+
+
 _work in progress_
